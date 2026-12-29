@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "ivos-jatekok-plus-v1.0.0";
+const CACHE_NAME = "ivos-jatekok-plus-v1.1.0";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -23,7 +23,10 @@ const PRECACHE_ASSETS = [
   "./games/szamtipp/index.html",
   "./games/szamtipp/styles.css",
   "./games/szamtipp/app.js",
-  "./games/szamtipp/questions.js"
+  "./games/szamtipp/questions.js",
+  "./games/vegyes/index.html",
+  "./games/vegyes/styles.css",
+  "./games/vegyes/app.js"
 ];
 
 self.addEventListener("install", (event) => {
