@@ -1,7 +1,7 @@
 {
   "name": "Ivós Játékok Plus",
   "short_name": "Ivós Plus",
-  "description": "Bővített offline magyar ivós társasjáték-gyűjtemény: 740 könnyű, objektív kérdés (Top 5, 5 másodperc, Tippeld meg a számot).",
+  "description": "Bővített offline magyar ivós társasjáték-gyűjtemény: 740 könnyű, objektív kérdés (Vegyes játékmód, Top 5, 5 másodperc, Tippeld meg a számot).",
   "lang": "hu",
   "dir": "ltr",
   "start_url": "./",
