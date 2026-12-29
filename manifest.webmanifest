@@ -1,0 +1,19 @@
+{
+  "name": "Ivós Játékok Plus",
+  "short_name": "Ivós Plus",
+  "description": "Bővített offline magyar ivós társasjáték-gyűjtemény: 740 könnyű, objektív kérdés (Top 5, 5 másodperc, Tippeld meg a számot).",
+  "lang": "hu",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0F17",
+  "theme_color": "#0B0F17",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
