@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0F17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>5 másodperc · Ivós Játékok</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <!-- ===== HOME ===== -->
+    <section id="screen-home" class="screen active">
+      <div class="home-inner">
+        <div class="home-top">
+          <a href="../../index.html" class="back-pill" aria-label="Vissza a játékválasztóba">
+            <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            Játékok
+          </a>
+          <button type="button" id="btn-open-rules" class="back-pill">Szabályok</button>
+        </div>
+
+        <header class="brand">
+          <div class="brand-badge" aria-hidden="true">5s</div>
+          <h1 class="brand-title">5 másodperc</h1>
+          <p class="brand-sub">Mondj 3 dolgot, mielőtt megszólal a duda!</p>
+        </header>
+
+        <div class="setup-card">
+          <div class="field-group">
+            <div class="field-row">
+              <span class="field-label">Játékosok (<span id="player-count-lbl">4</span>)</span>
+              <button type="button" id="btn-add-player" class="link-btn">+ Hozzáad</button>
+            </div>
+            <div id="players-setup-list" class="players-setup"></div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Győzelmi cél</span>
+            <div class="segmented" id="target-picker" role="group" aria-label="Győzelmi cél">
+              <button type="button" class="seg-btn" data-target="5">5 pont</button>
+              <button type="button" class="seg-btn active" data-target="7">7 pont</button>
+              <button type="button" class="seg-btn" data-target="10">10 pont</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-row">
+              <span class="field-label">18+ szűrő</span>
+              <span id="nsfw-hint" class="hint-pill">Csak általános</span>
+            </div>
+            <div class="segmented" id="nsfw-picker" role="group" aria-label="18+ szűrő">
+              <button type="button" class="seg-btn active" data-nsfw="off">Nincs</button>
+              <button type="button" class="seg-btn" data-nsfw="mixed">Vegyes</button>
+              <button type="button" class="seg-btn seg-nsfw" data-nsfw="only">Csak 18+</button>
+            </div>
+          </div>
+
+          <div class="bank-info">
+            <span id="bank-summary">120 kártya · 120 új</span>
+            <button type="button" id="btn-reset-used" class="link-btn">Újra mind</button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-start" class="btn-primary">Játék indítása</button>
+      </div>
+    </section>
+
+    <!-- ===== GAME ===== -->
+    <section id="screen-game" class="screen">
+      <header class="game-topbar">
+        <button type="button" id="btn-game-menu" class="icon-btn" aria-label="Menü">
+          <svg viewBox="0 0 24 24" class="icon-md" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <div id="turn-pill" class="turn-pill">
+          <span class="turn-dot"></span>
+          <span id="turn-name">1. játékos</span>
+        </div>
+
+        <div class="topbar-tools">
+          <button type="button" id="btn-sound" class="icon-btn" aria-label="Hang ki/be">
+            <svg id="icon-snd-on" viewBox="0 0 24 24" class="icon-md" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+            <svg id="icon-snd-off" viewBox="0 0 24 24" class="icon-md hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="score-strip" class="score-strip"></div>
+
+      <main class="stage">
+        <article id="prompt-card" class="prompt-card">
+          <div class="card-meta">
+            <span id="card-cat" class="cat-badge">BULI</span>
+            <span id="card-nsfw" class="nsfw-badge hidden">18+</span>
+          </div>
+
+          <p class="prompt-prefix">Sorolj fel 3</p>
+          <h2 id="prompt-text" class="prompt-text">...</h2>
+
+          <div class="timer-wrap">
+            <svg class="timer-svg" viewBox="0 0 140 140" aria-hidden="true">
+              <circle class="timer-track" cx="70" cy="70" r="60" />
+              <circle id="timer-ring" class="timer-progress" cx="70" cy="70" r="60" />
+            </svg>
+            <button type="button" id="btn-timer" class="timer-center" aria-label="Időzítő indítása">
+              <span id="timer-val" class="timer-val">5.0</span>
+              <span id="timer-sub" class="timer-sub">INDÍT</span>
+            </button>
+          </div>
+
+          <p id="status-hint" class="status-hint">Olvasd fel, aztán koppints az órára!</p>
+        </article>
+      </main>
+
+      <footer class="dock">
+        <button type="button" id="btn-skip" class="btn-skip">
+          <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 4 10 8-10 8V4Z"/><path d="M19 5v14"/></svg>
+          Kérdés átugrása <span class="skip-sub">nincs pont</span>
+        </button>
+
+        <div class="action-row">
+          <button type="button" id="btn-fail" class="btn-fail">
+            <span class="act-top">Nem ment</span>
+            <span class="act-sub">iszik · következő</span>
+          </button>
+          <button type="button" id="btn-pass" class="btn-pass">
+            <span class="act-top">Sikerült!</span>
+            <span class="act-sub">+1 pont</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ===== RESULT ===== -->
+    <section id="screen-result" class="screen">
+      <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+      <div class="result-inner">
+        <div class="trophy" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v2h3v3a5 5 0 0 1-4.3 4.95A6.01 6.01 0 0 1 13 15.92V19h4v2H7v-2h4v-3.08A6.01 6.01 0 0 1 7.3 11.95 5 5 0 0 1 3 7V4h3V2Zm0 4H5v1a3 3 0 0 0 1 2.24V6Zm12 0v3.24A3 3 0 0 0 19 7V6h-1Z"/></svg>
+        </div>
+        <p class="eyebrow">JÁTÉK VÉGE</p>
+        <h2 id="winner-title" class="winner-title">Győztes!</h2>
+        <ol id="standings-list" class="standings-list"></ol>
+        <div class="result-actions">
+          <button type="button" id="btn-again" class="btn-primary">Új játék</button>
+          <button type="button" id="btn-result-menu" class="btn-secondary">Vissza a menübe</button>
+          <a href="../../index.html" class="btn-ghost-link">Másik játék választása</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RULES MODAL ===== -->
+    <div id="modal-rules" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-h">
+      <div class="sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h3 id="rules-h">Szabályok — 5 másodperc</h3>
+          <button type="button" class="icon-btn sheet-close" aria-label="Bezárás">
+            <svg viewBox="0 0 24 24" class="icon-md" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <ol class="rules-list">
+          <li>A soron következő játékosnak felolvassátok a kártyát (pl. <em>„Sorolj fel 3 okot, amiért elkéstél!”</em>).</li>
+          <li>Koppintsatok az órára — pontosan <strong>5 másodperce</strong> van kimondani 3 választ!</li>
+          <li><strong>Sikerült!</strong> → +1 pont, megy tovább a sor.</li>
+          <li><strong>Nem ment / lejárt az idő</strong> → iszik egy kortyot, és a következő játékos jön ugyanazzal vagy új kártyával.</li>
+          <li><strong>Átugrás</strong> → nem jár pont, marad ugyanaz a játékos.</li>
+          <li>Aki először eléri a célpontszámot (5 / 7 / 10), az nyer!</li>
+        </ol>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+
+  <script src="prompts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
